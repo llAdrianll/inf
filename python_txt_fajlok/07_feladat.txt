@@ -1,0 +1,47 @@
+import tkinter 
+
+canvas = tkinter.Canvas(width=800, height=800) 
+
+canvas.pack() 
+
+  
+
+def lufi(x,y): 
+
+    canvas.create_oval(x-15, y-15, x+15, y+15) 
+
+    canvas.create_rectangle(x-5, y+30, x+5, y+35) 
+
+    canvas.create_line(x-15, y, x-5, y+30) 
+
+    canvas.create_line(x+15, y, x+5, y+30) 
+
+  
+
+def hajo(x,y): 
+
+    canvas.create_line(x-10, y, x-5, y+5, x+5, y+5, x+10, y, x-10, y) 
+
+    canvas.create_line(x, y, x, y-10, x+5, y-3, x, y) 
+
+  
+
+def rajzolj(koord): 
+
+    x = koord.x 
+
+    y = koord.y 
+
+    if y < 470: 
+
+        lufi(x, y) 
+
+    if y > 495: 
+
+        hajo(x, y) 
+
+  
+
+canvas.create_rectangle(0, 500, 800, 800, fill='blue') 
+
+canvas.bind('<Button-1>', rajzolj)

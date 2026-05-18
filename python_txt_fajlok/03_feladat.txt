@@ -1,0 +1,49 @@
+import tkinter 
+canvas=tkinter.Canvas(width=400,height=400,bg='white') 
+canvas.pack() 
+
+  
+
+def animacio():             
+
+    global y 
+
+    y=y+5 
+
+    canvas.delete('all')       
+
+    canvas.create_oval(x-5,y-5,x+5,y+5) 
+
+    if y>=390: 
+
+        y=0 
+
+    if f==1:              
+
+        canvas.after(100,animacio)  
+
+  
+
+def klik(koord):     
+
+    global f 
+
+    if f==1: 
+
+        f=0 
+
+    else: 
+
+        f=1 
+
+        animacio() 
+
+y=0 
+
+x=200 
+
+f=1 
+
+animacio() 
+
+canvas.bind('<Button-1>',klik)

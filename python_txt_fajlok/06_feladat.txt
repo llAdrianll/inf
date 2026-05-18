@@ -1,0 +1,57 @@
+import tkinter 
+
+canvas=tkinter.Canvas(width=400,height=400,bg='white') 
+
+canvas.pack() 
+
+  
+
+def animacio(): 
+
+    global vagonx,talix 
+
+    canvas.move('vagon',5,0)    
+
+    vagonx=vagonx + 5 
+
+    canvas.move('tali',-5,0) 
+
+    talix=talix - 5 
+
+    if vagonx > 400: 
+
+        canvas.move('vagon',-400,0) 
+
+        vagonx = vagonx - 400 
+
+    if talix <0: 
+
+        canvas.move('tali',400,0) 
+
+        talix = talix + 400 
+
+    canvas.after(10,animacio) 
+
+  
+
+vagonx=10 
+
+canvas.create_rectangle(10,10,100,50,fill='red',tags='vagon')  
+
+canvas.create_oval(10,45,20,55,fill='yellow',tags='vagon') 
+
+canvas.create_oval(90,45,100,55,fill='yellow',tags='vagon') 
+
+  
+
+talix=300 
+
+canvas.create_line(300,200,300,250,370,250,width=5,fill='black',tags='tali') 
+
+canvas.create_oval(300,245,320,265,fill='blue',tags='tali') 
+
+canvas.create_oval(350,245,370,265,fill='blue',tags='tali') 
+
+  
+
+animacio()

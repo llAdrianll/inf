@@ -1,0 +1,49 @@
+import tkinter 
+
+canvas = tkinter.Canvas(width=400, height=400) 
+
+canvas.pack() 
+
+  
+
+f = open('elegedett.txt', 'r') 
+
+a = 0 
+
+n = 0 
+
+for sor in f: 
+
+    if sor == 'igen\n': 
+
+        a = a + 1 
+
+    else: 
+
+        n = n + 1 
+
+  
+
+print(n) 
+
+print(a) 
+
+  
+
+canvas.create_text(200, 20, text='szavazok szama: ' + str(a + n)) 
+
+  
+
+canvas.create_rectangle(10, 100, 10 + a, 150, fill='green') 
+
+canvas.create_rectangle(10, 200, 10 + n, 250, fill='red') 
+
+  
+
+canvas.create_text(250, 125, text = str(a / (a + n) * 100)) 
+
+canvas.create_text(250, 225, text = str(n / (a + n) * 100)) 
+
+  
+
+f.close( )

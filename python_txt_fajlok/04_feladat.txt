@@ -1,0 +1,49 @@
+from random import * 
+
+  
+
+hany = int(input('hany jelszo legyen?')) 
+
+  
+
+def veletlen_jelszo(subor): 
+
+    jelszo = '' 
+
+    for i in range(8): 
+
+        jelszo += chr(randint(97, 122)) 
+
+    print(jelszo, file=f) 
+
+  
+
+f = open('jelszok.txt', 'w') 
+
+for i in range(hany): 
+
+    veletlen_jelszo(f) 
+
+  
+
+nev = input('hogy hivnak?') 
+
+print('Szia ', nev) 
+
+kor = input('Hany eves vagy?') 
+
+  
+
+f = open('jelszok.txt', 'a') 
+
+f.write(nev+' ') 
+
+f.write(kor+'\n') 
+
+  
+
+print(nev, ' az adatok rolad ebben a fajlban vannak : jelszok.txt ') 
+
+  
+
+f.close()

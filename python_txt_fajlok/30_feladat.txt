@@ -1,0 +1,69 @@
+import tkinter 
+
+from random import * 
+
+canvas = tkinter.Canvas(width=400,height=400) 
+
+canvas.pack() 
+
+def negyzet(x, y, szam): 
+
+    canvas.create_rectangle(x-20, y-20, x+20, y+20) 
+
+    canvas.create_text(x, y, text=szam) 
+
+def ird_pontok(): 
+
+    canvas.create_text(100, 10, text='Pontok száma') 
+
+    canvas.create_text(170, 10, text=pontok) 
+
+def atrajzol(): 
+
+    canvas.delete('all') 
+
+    ird_pontok() 
+
+    negyzet(100, 200, negyzet1) 
+
+    negyzet(200, 200, negyzet2) 
+
+def animacio(): 
+
+    global negyzet1, negyzet2 
+
+    negyzet1 = randint(1, 6) 
+
+    negyzet2 = randint(1, 6) 
+
+    atrajzol() 
+
+    canvas.after(800, animacio) 
+
+def egyforma(): 
+
+    global negyzet1, negyzet2, pontok 
+
+    if negyzet1==negyzet2: 
+
+        pontok = pontok+2 
+
+        atrajzol() 
+
+    if negyzet1!=negyzet2: 
+
+        pontok = pontok-1 
+
+        atrajzol() 
+
+negyzet1 = 0 
+
+negyzet2 = 0 
+
+pontok = 0 
+
+button1 = tkinter.Button(text='Egyforma', command=egyforma) 
+
+button1.pack() 
+
+animacio()

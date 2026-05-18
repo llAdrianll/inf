@@ -1,0 +1,35 @@
+import tkinter 
+canvas = tkinter.Canvas(width=400, height=400) 
+canvas.pack() 
+
+A = (100, 100) 
+
+B = (200, 100) 
+
+C = (250, 150) 
+
+D = (150, 300) 
+
+def rajzold(): 
+
+    canvas.delete('all') 
+
+    canvas.create_line(A, B, C, A, fill='blue', width=4) 
+
+    canvas.create_line(D, B, A, D, fill='red', width=4) 
+
+    canvas.create_line(A, C, D, A, fill='green', width=2) 
+
+  
+
+def valtozikD(koordinata): 
+
+    global D 
+
+    D = (koordinata.x, koordinata.y)  
+
+    rajzold() 
+
+rajzold() 
+
+canvas.bind('<B1-Motion>', valtozikD)

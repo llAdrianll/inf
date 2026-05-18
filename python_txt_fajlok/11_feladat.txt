@@ -1,0 +1,58 @@
+nev = input(' Hogy hivnak?') 
+
+korod = int(input('Szia ' + nev + '! hany eves vagy? add meg egesz szammal: ')) 
+
+szazig = 100 - korod 
+
+print(nev + ' 100 eves korodig ' + str(szazig) + ' eved van meg hatra') 
+
+ 
+
+nev = input('Írj be egy keresztnevet:') 
+
+hossza = int(input('hány betűből áll a szó?')) 
+
+ print('*' * (hossza + 2)) 
+
+print('*' + ' ' * hossza + '*') 
+
+print('*' + nev + '*') 
+
+print('*' + ' ' * hossza + '*') 
+
+print('*' * (hossza + 2)) 
+
+
+# --------------------------------------------
+------------
+from random import * 
+
+  
+
+nev = input(' hogy hivnak? ') 
+
+ev = input(' melyik evben szulettel ') 
+
+kor = 2020-int(ev) 
+
+nev2 = choice(('Eva', 'Barbara', 'Katalin', 'Zsofia')) 
+
+nev2 = nev2 +'t' 
+
+  
+
+s = 'Szia {}, orulok h megismerhetlek:). Ismered {}? Ő is {} éves.'.format(nev,nev2,kor) 
+
+print(s) 
+
+  
+
+z='binarisan {:b} eves vagy.'.format(kor) 
+
+print(z) 
+
+  
+
+y='tizenhatos szamrendszerben {:x} eves vagy.'  .format(kor) 
+
+print(y)

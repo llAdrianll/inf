@@ -1,0 +1,55 @@
+import tkinter 
+
+canvas = tkinter.Canvas() 
+
+canvas.pack() 
+
+from random import * 
+
+  
+
+szo1 = 'jo' 
+
+szo2 = 'reggelt' 
+
+kapcs = szo1+' '+szo2 
+
+canvas.create_text(200, 100, text=kapcs) 
+
+print(kapcs) 
+
+  
+
+kapcs1 = szo2+' '+szo1 
+
+canvas.create_text(200, 120, text=kapcs1) 
+
+  
+
+kapcs2 = szo1*3 
+
+canvas.create_text(200, 140, text=kapcs2) 
+
+  
+
+def mondat(): 
+
+    ki = choice(('peti', 'moni', 'adam', 'eva')) 
+
+    mit = choice(('rajzol','ir','olvas','enekel')) 
+
+    hol = choice(('iskolaban','otthon','utcan')) 
+
+    mikor = choice(('ma','tegnap','januarban')) 
+
+    kapcs3 = ki + ' ' + mit + ' ' + hol + ' ' + mikor 
+
+    print(kapcs3) 
+
+    canvas.create_text(100, 140+10*i, text=kapcs3) 
+
+  
+
+for i in range(1, 11): 
+
+    mondat()

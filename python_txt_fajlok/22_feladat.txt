@@ -1,0 +1,71 @@
+import tkinter 
+
+from random import * 
+
+ canvas = tkinter.Canvas(bg='white', width=400, height=150) 
+
+canvas.pack() 
+
+  
+
+def ird(): 
+
+    szo = entry1.get() 
+
+    x = 20 
+
+    for i in range(len(szo)): 
+
+        canvas.create_text(x, 50, text=szo[i], fill=choice(('blue', 'red', 'green', 'black')), font='Georgia 30') 
+
+        x = x + 30 
+
+  
+
+entry1 = tkinter.Entry() 
+
+entry1.pack(side='left') 
+
+button1 = tkinter.Button(text='OK', command=ird) 
+
+button1.pack(side='left') 
+
+  
+
+# --- Második rész --- 
+
+  
+
+def ird(): 
+
+    szo = entry2.get() 
+
+    x = 20 
+
+    for i in range(len(szo)): 
+
+        if i % 2 == 0: 
+
+            szog = 0 
+
+        else: 
+
+            szog = 180 
+
+             
+
+        canvas.create_text(x, 100, text=szo[i], fill=choice(('blue', 'red', 'green', 'black')), 
+
+                           font='Georgia 30', angle=szog) 
+
+        x = x + 30 
+
+  
+
+entry2 = tkinter.Entry() 
+
+entry2.pack(side='left') 
+
+button2 = tkinter.Button(text='OK', command=ird) 
+
+button2.pack(side='left')

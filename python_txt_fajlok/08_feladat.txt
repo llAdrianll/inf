@@ -1,0 +1,76 @@
+bel = input('add meg az első karakterláncot:') 
+
+be2 = input('add meg a második karakterláncot (egyforma hosszúak):') 
+
+ki = bel + be2 
+
+print(ki) 
+
+  
+
+kim = ' ' 
+
+for i in range(len(bel)): 
+
+    kim = kim + bel[i] + be2[i] 
+
+print(kim) 
+
+  
+
+mondat = input('add meg a mondatot:') 
+
+hany_szo = 1 
+
+for i in range(len(mondat)): 
+
+    if mondat[i] == ' ': 
+
+        hany_szo += 1 
+
+print('szavak szama a mondatban:', hany_szo) 
+
+
+
+# --------------------------------------------
+
+
+from random import * 
+
+  
+
+kod = ' ' 
+
+for i in range(3): 
+
+    kod = kod + chr(randint(65, 90))   
+
+for i in range(2): 
+
+    kod = kod + chr(randint(48, 57))  # Számok (0-9) 
+
+for i in range(3): 
+
+    kod = kod + chr(randint(97, 122)) # Kisbetűk (a-z) 
+
+print(kod) 
+
+  
+
+s = ' ' 
+
+for i in range(97, 123): 
+
+    s = s + chr(i) + ', ' 
+
+print(s) 
+
+  
+
+s = ' ' 
+
+for i in range(48, 58): 
+
+    s = s + chr(i) + ', ' 
+
+print(s)

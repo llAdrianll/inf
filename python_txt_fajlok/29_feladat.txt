@@ -1,0 +1,125 @@
+import tkinter 
+
+from random import * 
+
+canvas = tkinter.Canvas() 
+
+canvas.pack() 
+
+  
+
+def timer1(): 
+
+    canvas.delete('all') 
+
+    global sx, sy 
+
+    sx = randrange(300) 
+
+    sy = randint(20, 250) 
+
+    canvas.create_rectangle(sx, sy, sx+oldal, sy+oldal, fill='green') 
+
+    canvas.create_text(100, 10, text='Elért pontok száma:') 
+
+    canvas.create_text(200, 10, text=pontok_szama) 
+
+    canvas.after(800, timer1) 
+
+  
+
+def klik(coord): 
+
+    global pontok_szama 
+
+    x = coord.x 
+
+    y = coord.y 
+
+    if sx < x < sx+oldal and sy < y < sy+oldal: 
+
+        pontok_szama = pontok_szama + 1 
+
+    else: 
+
+        pontok_szama = pontok_szama - 1 
+
+  
+
+pontok_szama = 0 
+
+sx = 0 
+
+sy = 0 
+
+oldal = 50 
+
+timer1() 
+
+canvas.bind('<Button-1>', klik) 
+
+ 
+
+ 
+
+ 
+
+def timer1(): 
+
+    canvas.delete('all') 
+
+    global sx, sy 
+
+    sx = randrange(300) 
+
+    sy = randint(20, 250) 
+
+    canvas.create_rectangle(sx, sy, sx+oldal, sy+oldal, fill='green') 
+
+    canvas.create_text(100, 10, text='Elért pontok száma:') 
+
+    canvas.create_text(200, 10, text=pontok_szama) 
+
+    if -10 < pontok_szama < 10: 
+
+        canvas.after(1000, timer1) 
+
+    if pontok_szama == 10: 
+
+        canvas.create_text(200, 200, text='Gratulálok!')  #ha a pontszam 10 
+
+    if pontok_szama == -10: 
+
+        canvas.create_text(200, 200, text='Lassu vagy!') 
+
+  
+
+def klik(koord): 
+
+    global pontok_szama 
+
+    x = koord.x 
+
+    y = koord.y 
+
+    if sx < x < sx+oldal and sy < y < sy+oldal: 
+
+        pontok_szama = pontok_szama + 1 
+
+    else: 
+
+        pontok_szama = pontok_szama - 1 
+
+  
+
+pontok_szama = 0 
+
+sx = 0 
+
+sy = 0 
+
+oldal = 50 
+
+timer1() 
+
+canvas.bind('<Button-1>', klik)

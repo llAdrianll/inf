@@ -1,0 +1,61 @@
+import tkinter, random 
+
+canvas = tkinter.Canvas(width=450, height=400, bg='white') 
+
+canvas.pack() 
+
+  
+
+def jatek(): 
+
+    global betu, tx, ty 
+
+    tx, ty = random.randint(20, 400), 0 
+
+    betu = chr(random.randrange(26) + 97) 
+
+betu = ' ' 
+
+tx, ty = 0, 0 
+
+def rajz_at(latni): 
+
+    canvas.delete('tojas') 
+
+    canvas.create_oval(tx-10, ty-20, tx+10, ty+20, tags='tojas') 
+
+    if latni>270: 
+
+        canvas.create_text(tx, ty, text=betu, font='Arial 20', tags='tojas') 
+
+  
+
+def eses(): 
+
+    global ty 
+
+    ty += 5 
+
+    latni = ty 
+
+    rajz_at(latni) 
+
+    if ty < 400: 
+
+        canvas.after(100, eses) 
+
+  
+
+def bill(event): 
+
+    if event.char == betu: 
+
+        jatek() 
+
+  
+
+jatek() 
+
+eses() 
+
+canvas.bind_all('<Key>', bill)

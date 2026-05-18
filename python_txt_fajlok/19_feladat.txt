@@ -1,0 +1,35 @@
+import tkinter 
+
+canvas = tkinter.Canvas(width=600, height=500) 
+
+canvas.pack() 
+
+  
+
+def rajzolj(koordinata): 
+
+    x = koordinata.x 
+
+    y = koordinata.y 
+
+     
+
+    nev=entry1.get() 
+
+     
+
+    canvas.create_oval(x-20, y-40, x+20, y) 
+
+    canvas.create_rectangle(x-30, y, x+30, y+50) 
+
+    canvas.create_text(x, y+60, text= nev) 
+
+  
+
+entry1=tkinter.Entry() 
+
+entry1.pack() 
+
+  
+
+canvas.bind('<Button-1>', rajzolj)

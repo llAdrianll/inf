@@ -1,0 +1,104 @@
+import tkinter 
+
+canvas = tkinter.Canvas(width=400, height=280, bg='white') 
+
+canvas.pack() 
+
+  
+
+szinek1 = ('black', 'red', 'green', 'grey') 
+
+szinek2 = ('blue', 'yellow', 'orange', 'azure', 'cyan', 'violet') 
+
+x = 10 
+
+y = 30 
+
+for f1 in szinek1: 
+
+    for f2 in szinek2: 
+
+        canvas.create_polygon(x, y, x+20, y-20, x+40, y, fill=f1)  #sokszog 
+
+        canvas.create_rectangle(x, y, x+40, y+30, fill=f2) 
+
+        x += 50 
+
+    x = 10 
+
+    y = y+60 
+
+----------------------------------------------
+import tkinter 
+
+canvas = tkinter.Canvas(width=400, height=600, bg='white') 
+
+canvas.pack() 
+
+  
+
+szinek1 = ('black', 'red', 'green', 'grey') 
+
+szinek2 = ('blue', 'yellow', 'orange', 'azure', 'cyan', 'violet') 
+
+teljes_kinalat = szinek1+szinek2 
+
+  
+
+x = 10 
+
+y = 30 
+
+for f1 in teljes_kinalat: 
+
+    for f2 in teljes_kinalat: 
+
+        canvas.create_polygon(x, y, x+20, y-20, x+40, y, fill=f1)  #sokszog 
+
+        canvas.create_rectangle(x, y, x+40, y+30, fill=f2) 
+
+        x += 50 
+
+    x = 10 
+
+    y += 60 
+
+
+
+# --------------------------------------------
+-----
+import tkinter 
+
+canvas = tkinter.Canvas(width=400, height=600, bg='white') 
+
+canvas.pack() 
+
+  
+
+szinek1 = ('black', 'red', 'green', 'grey') 
+
+szinek2 = ('blue', 'yellow', 'orange', 'azure', 'cyan', 'violet') 
+
+teljes_kinalat = szinek1+szinek2 
+
+  
+
+teljes_kinalat = teljes_kinalat[::3]                                 
+
+x = 10 
+
+y = 30 
+
+for f1 in teljes_kinalat: 
+
+    for f2 in teljes_kinalat: 
+
+        canvas.create_polygon(x, y, x+20, y-20, x+40, y, fill=f1)  #sokszog 
+
+        canvas.create_rectangle(x, y, x+40, y+30, fill=f2) 
+
+        x += 50 
+
+    x = 10 
+
+    y += 60

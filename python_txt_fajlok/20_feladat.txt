@@ -1,0 +1,57 @@
+import tkinter 
+
+from random import * 
+
+canvas = tkinter.Canvas(width=400,height=400) 
+
+canvas.pack() 
+
+def semafor(red, orange, green): 
+
+    x = 100 
+
+    y = 100 
+
+    canvas.delete('all') 
+
+    canvas.create_rectangle(x-5,y,x+55,y+180,fill='black') 
+
+    if red==1: 
+
+        canvas.create_oval(x,y+5,x+50,y+55, fill='red') 
+
+    if orange==1: 
+
+        canvas.create_oval(x,y+60,x+50,y+110, fill='orange') 
+
+    if green==1: 
+
+        canvas.create_oval(x,y+120,x+50,y+170, fill='green') 
+
+def animacio(): 
+
+    melyik = randint(1,5) 
+
+    if melyik == 1: 
+
+        semafor(1,1,0) 
+
+    if melyik == 2: 
+
+        semafor(0,0,1) 
+
+    if melyik == 3: 
+
+        semafor(1,1,1) 
+
+    if melyik == 4: 
+
+        semafor(0,1,0) 
+
+    if melyik == 5: 
+
+        semafor(1,0,0) 
+
+    canvas.after(1000,animacio) 
+
+animacio()

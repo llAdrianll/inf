@@ -1,0 +1,41 @@
+szöveg = open('2_feladat.txt') 
+
+sportolok = [ ]    
+
+ 
+
+ for sor in szöveg: 
+
+    adatok = sor.strip().split() 
+
+    sportolok.append((adatok[0], int(adatok[1]))) 
+
+  
+
+print('a versenyzők száma:', len(sportolok)) 
+
+print('\n') 
+
+  
+
+leg_ido = sportolok[0][1] 
+
+for elem in sportolok: 
+
+    if elem[1] < leg_ido: 
+
+        leg_ido = elem[1] 
+
+         
+
+        gyoztes = elem[0] 
+
+for elem in sportolok: 
+
+    print (elem , 'masodperc alatt ert be') 
+
+  
+
+print('\n') 
+
+print('legjobb sportoló:', gyoztes, 'ideje: ',leg_ido // 60, 'perc.',leg_ido % 60, 'mp.')

@@ -1,0 +1,29 @@
+szulszam = input('add meg a szul szamodat tortvonallal) :') 
+
+  
+
+ev = '19' + szulszam[:2] 
+
+honap = int(szulszam[2:4]) 
+
+if honap > 12: 
+
+    nem = 'nő' 
+
+    honap = honap - 50 
+
+else: 
+
+    nem = 'férfi' 
+
+  
+
+nap = int(szulszam[4:6]) 
+
+  
+
+datum = str(nap) + '.' + str(honap) + '.' + ev 
+
+print('szül datum :', datum) 
+
+print('nemed:', nem)

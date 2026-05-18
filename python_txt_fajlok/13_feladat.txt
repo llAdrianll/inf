@@ -1,0 +1,37 @@
+import tkinter 
+
+canvas = tkinter.Canvas(width=400, height=100) 
+
+canvas.pack() 
+
+  
+
+szinek = ('red', 'green', 'blue', 'yellow', 'orange', 'grey') 
+
+x = 10 
+
+for szin in szinek: 
+
+    canvas.create_rectangle(x, 10, x+40, 50, fill=szin) 
+
+    x += 50 
+
+  
+
+alany = ('barat', 'osztalytars', 'András') 
+
+allitmany = ('látott', 'mondott', 'írt', 'olvasott') 
+
+targy = ('titkot', 'meglepetést', 'kívánságot') 
+
+  
+
+for a in alany: 
+
+    for b in allitmany: 
+
+        for c in targy: 
+
+            mondat = a + '  ' + b + '  ' + c + ' . ' 
+
+            print(mondat)

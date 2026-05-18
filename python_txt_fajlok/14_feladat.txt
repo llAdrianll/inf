@@ -1,0 +1,42 @@
+import tkinter 
+
+from random import * 
+
+canvas = tkinter.Canvas() 
+
+canvas.pack() 
+
+  
+
+def haziko(x, y): 
+
+    szin=choice(('red','green','blue')) 
+
+    canvas.create_rectangle(x, y, x+50, y+50,fill=szin) 
+
+    canvas.create_line(x, y, x+25, y-50, x+50, y,fill=szin) 
+
+  
+
+for i in range(1, 4): 
+
+    haziko(i*60, 100) 
+
+  
+
+def haziko( ): 
+
+    x=randint(100,300) 
+
+    y=randint(100,300) 
+
+    canvas.create_rectangle(x, y, x+50, y+50) 
+
+    canvas.create_line(x, y, x+25, y-50, x+50, y)
+
+    
+
+  
+for i in range(1, 11): 
+
+    haziko()

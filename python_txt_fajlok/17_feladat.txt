@@ -1,0 +1,77 @@
+import tkinter 
+
+from random import * 
+
+canvas=tkinter.Canvas(width=500, height=400, bg='white') 
+
+canvas.pack() 
+
+  
+
+def smile(koord): 
+
+    x=koord.x 
+
+    y=koord.y 
+
+    print(x,y) 
+
+    canvas.create_oval(x-30, y-30, x+30, y+30, fill='yellow') 
+
+    canvas.create_text(x, y+20, text='(', font='arial 20', angle=90) 
+
+    canvas.create_oval(x-20, y-20, x-10, y-10, fill='white') 
+
+    canvas.create_oval(x+20, y-20, x+10, y-10, fill='white') 
+
+  
+
+def torol(koord): 
+
+    canvas.delete('all') 
+
+  
+
+def kor(event): 
+
+    x = randrange(300) 
+
+    y = randrange(250) 
+
+    canvas.create_oval(x, y, x+50, y+50) 
+
+  
+
+def nyil_le(event): 
+
+    x = randrange(300) 
+
+    y = randrange(250) 
+
+    canvas.create_line(x-10, y-20, x, y, x+10, y-20) 
+
+    canvas.create_line(x, y, x, y-40) 
+
+  
+
+def nyil_jobbra(event): 
+
+    x = randrange(300) 
+
+    y = randrange(250) 
+
+    canvas.create_line(x-20, y-10, x, y, x-20, y+10) 
+
+    canvas.create_line(x, y, x-40, y) 
+
+  
+
+canvas.bind('<Button-1>', smile) 
+
+canvas.bind('<Button-3>', torol) 
+
+canvas.bind_all('k', kor) 
+
+canvas.bind_all('<Right>', nyil_jobbra) 
+
+canvas.bind_all('<Down>', nyil_le)

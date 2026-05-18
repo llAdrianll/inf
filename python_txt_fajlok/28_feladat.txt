@@ -1,0 +1,37 @@
+cim = input('add meg az email cimet:') 
+
+  
+
+for i in range(len(cim)): 
+
+    if cim[i] == '.': 
+
+        utolsopont = i 
+
+    if cim[i] == '@': 
+
+        kukac = i 
+
+  
+
+print('TLD:', cim[utolsopont:]) 
+
+print('Server:', cim[kukac+1:]) 
+
+print('User:', cim[:kukac]) 
+
+   
+
+cim = cim[kukac:] 
+
+hanyadik = 1 
+
+for i in range(len(cim)-1, -1, -1): 
+
+    if cim[i] == '.' or cim[i] == '@': 
+
+        print(str(hanyadik) + '. szintu ' + 'domen: ', cim[i+1:]) 
+
+        hanyadik += 1 
+
+        cim = cim[:i]

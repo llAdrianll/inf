@@ -1,0 +1,55 @@
+import tkinter 
+
+from random import * 
+
+canvas = tkinter.Canvas() 
+
+canvas.pack() 
+
+  
+
+def ird(koord): 
+
+    x=koord.x 
+
+    y=koord.y 
+
+    darab=int(entry1.get()) 
+
+    szin = choice(('red','green','blue','yellow','black')) 
+
+    irdbe=entry2.get() 
+
+    for i in range(0,darab): 
+
+        canvas.create_text(x,y,text='          '+irdbe, font='Arial 15', 
+
+                           angle=i*360/darab, fill=szin) 
+
+  
+
+def torol(): 
+
+    canvas.delete('all') 
+
+  
+
+button1=tkinter.Button(text='torol', command=torol) 
+
+button1.pack() 
+
+  
+
+entry1=tkinter.Entry() 
+
+entry1.pack() 
+
+  
+
+entry2=tkinter.Entry() 
+
+entry2.pack() 
+
+  
+
+canvas.bind('<Button-1>',ird)

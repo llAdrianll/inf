@@ -1,0 +1,78 @@
+s = 'hoLNBVCap' 
+
+s = s.lower()      
+
+print(s) 
+
+  
+
+s = 'holnap' 
+
+s = s.upper()     
+
+print(s) 
+
+  
+
+s = 'holnapafffa' 
+
+s = s.replace('a','xxx')  
+
+print(s) 
+
+  
+
+s = 'hlnaopoolp' 
+
+s = s.find('o')  
+
+print(s) 
+
+  
+
+bemenet = input('add meg a szoveget:') 
+
+kimenet = ' ' 
+
+for i in range(len(bemenet)-1, -1, -1):   
+
+    kimenet  += bemenet[i] 
+
+print(kimenet) 
+
+--------------------------------------------------
+import tkinter 
+
+from random import * 
+
+canvas=tkinter.Canvas(width=400,height=400,bg='white') 
+
+canvas.pack() 
+
+  
+
+def ird(info): 
+
+    x=randrange(300) 
+
+    y=randrange(300) 
+
+    if info.char == 's': 
+
+        canvas.create_text(x,y,text='szia') 
+
+    elif info.char == 'r': 
+
+        print('jo reggelt') 
+
+    elif info.char == 'n': 
+
+        print('jo napot') 
+
+    else: 
+
+        print('nincs koszontes') 
+
+  
+
+canvas.bind_all('<Key>',ird)

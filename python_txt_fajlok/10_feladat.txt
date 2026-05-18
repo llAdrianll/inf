@@ -1,0 +1,42 @@
+bemenet = input('add meg a mondatot: ') 
+
+kod = ' ' 
+
+for jel in bemenet: 
+
+    ujjel = jel 
+
+    if 'a' <= jel <= 'y': 
+
+        ujjel = chr(ord(jel) + 1) 
+
+    if jel == 'z': 
+
+        ujjel = 'a' 
+
+    kod = kod + ujjel 
+
+print(kod) 
+
+--------------------------------------------
+bemenet = input('add meg a kodolt szoveget: ') 
+
+kodolt = ' ' 
+
+for jel in bemenet: 
+
+    ujjel = jel 
+
+    if 'b' <= jel <= 'z': 
+
+        ujjel = chr(ord(jel) - 1) 
+
+    if jel == 'a': 
+
+        ujjel = 'z' 
+
+    kodolt = kodolt + ujjel 
+
+  
+
+print(kodolt)
